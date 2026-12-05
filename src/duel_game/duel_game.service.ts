@@ -37,6 +37,9 @@ export class DuelGameService {
     if (playersNumber < 2)
       throw new BadRequestException('El valor minimo de jugadores debe ser 2 para poder crear el duelo.');
 
+    if (playersNumber > 2)
+      throw new BadRequestException('La cantidad de jugadores no puede ser mayor 2 para poder crear el duelo.');
+
     if (!isNumberPairPositive(playersNumber))
       throw new BadRequestException('La cantidad de jugadores debe ser un numero par.');
 
